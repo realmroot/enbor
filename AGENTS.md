@@ -37,11 +37,11 @@ Markdown source in the same change.
    put `[spec: <id>]` in its `describe`/`it` name.
 3. Implement the Worker, Agent, D1, or UI behavior.
 4. Run the smallest meaningful check:
-   - `npm run test` (unit + web + integration vitest projects)
-   - `npm run test:coverage` (enforced per-file coverage gate)
-   - `npm run typecheck`
-   - `npm run lint:spec` (every enforced scenario id has a breadcrumb)
-   - `npm run e2e` (native Playwright crowns in `e2e/*.spec.ts` — real cross-stack journeys)
+   - `pnpm run test` (unit + web + integration vitest projects)
+   - `pnpm run test:coverage` (enforced per-file coverage gate)
+   - `pnpm run typecheck`
+   - `pnpm run lint:spec` (every enforced scenario id has a breadcrumb)
+   - `pnpm run e2e` (native Playwright crowns in `e2e/*.spec.ts` — real cross-stack journeys)
 
 Scenarios describe business behaviour. Selectors, fixtures, and platform details
 belong in the home test and its helpers.
@@ -59,16 +59,16 @@ hard-to-reverse architecture decisions in `docs/adr/`.
   scenarios map to `@web` (jsdom + vi-mocked api) or `@e2e` (real browser). Reserve
   `@e2e` for genuinely cross-stack, hermetic journeys — do not turn every scenario
   into a slow E2E.
-- `npm run e2e` runs the native Playwright crowns in `e2e/*.spec.ts`
+- `pnpm run e2e` runs the native Playwright crowns in `e2e/*.spec.ts`
   (`auth.spec.ts`, `api-contracts.spec.ts`, `projects.spec.ts`) against local
-  resources; `npm run e2e:server` boots the dev stack for them. Do not make e2e
+  resources; `pnpm run e2e:server` boots the dev stack for them. Do not make e2e
   depend on production, staging, real model quota, real user credentials, or
   direct database access.
-- `npm run test:coverage` is the enforced coverage gate (`vitest run --project unit
+- `pnpm run test:coverage` is the enforced coverage gate (`vitest run --project unit
   --project web --coverage`): business logic (server/domain + server/usecases) ≥95%
   per-file, everything else included (gateways, shared, src/features, src/lib) ≥90%
   per-file.
-- `npm run lint:spec` is a governance lint (sibling to `lint:arch`): it fails when an
+- `pnpm run lint:spec` is a governance lint (sibling to `lint:arch`): it fails when an
   enforced capability has a scenario id with no `[spec: id]` breadcrumb. Add a
   capability to `ENFORCED_CAPABILITIES` in `scripts/check-spec-coverage.ts` once its
   spec and breadcrumbs land.
@@ -116,14 +116,14 @@ hard-to-reverse architecture decisions in `docs/adr/`.
 
 Choose the smallest meaningful check, then broaden when touching shared contracts:
 
-- Native Playwright e2e crowns: `npm run e2e`
-- Coverage gate: `npm run test:coverage`
-- Type safety: `npm run typecheck`
-- Unit/integration/runtime tests: `npm test`
-- Lint/format checks: `npm run lint`
-- Production build: `npm run build`
+- Native Playwright e2e crowns: `pnpm run e2e`
+- Coverage gate: `pnpm run test:coverage`
+- Type safety: `pnpm run typecheck`
+- Unit/integration/runtime tests: `pnpm test`
+- Lint/format checks: `pnpm run lint`
+- Production build: `pnpm run build`
 
-For v1 acceptance or broad changes, run `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:coverage`, `npm run e2e`, and `npm run build`.
+For v1 acceptance or broad changes, run `pnpm run lint`, `pnpm run typecheck`, `pnpm test`, `pnpm run test:coverage`, `pnpm run e2e`, and `pnpm run build`.
 
 ## Local Safety
 

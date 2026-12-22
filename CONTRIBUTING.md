@@ -38,23 +38,23 @@ For local API and browser checks, configure OIDC issuer/client values and Worker
 ## Common Commands
 
 ```bash
-npm run dev
-npm run lint
-npm run typecheck
-npm test
-npm run test:coverage
-npm run e2e
-npm run build
+pnpm run dev
+pnpm run lint
+pnpm run typecheck
+pnpm test
+pnpm run test:coverage
+pnpm run e2e
+pnpm run build
 ```
 
 Script responsibilities:
 
-- `npm run lint`: Biome checks for formatting and linting.
-- `npm run typecheck`: server and web TypeScript projects.
-- `npm test`: unit, component, route, and runtime tests.
-- `npm run test:coverage`: `vitest run --project unit --project web --coverage`, the enforced per-file coverage gate.
-- `npm run e2e`: native Playwright cross-stack crowns in `e2e/*.spec.ts`, backed by local resources (`npm run e2e:server` boots the dev stack for them).
-- `npm run build`: production Vite/Worker build.
+- `pnpm run lint`: Biome checks for formatting and linting.
+- `pnpm run typecheck`: server and web TypeScript projects.
+- `pnpm test`: unit, component, route, and runtime tests.
+- `pnpm run test:coverage`: `vitest run --project unit --project web --coverage`, the enforced per-file coverage gate.
+- `pnpm run e2e`: native Playwright cross-stack crowns in `e2e/*.spec.ts`, backed by local resources (`pnpm run e2e:server` boots the dev stack for them).
+- `pnpm run build`: production Vite/Worker build.
 
 Choose the smallest meaningful check for a narrow change. For broad control-plane, runtime, or release work, run lint, typecheck, unit tests, coverage, e2e, and build.
 
@@ -73,7 +73,7 @@ or normative request/response examples. Generated OpenAPI owns exact API shapes.
 4. Run the smallest meaningful verification command (`test`, `test:coverage`, `lint:spec`, `e2e`).
 
 Verify at the cheapest layer that can prove the scenario. Reserve `@e2e` (run by
-`npm run e2e` as native Playwright crowns in `e2e/*.spec.ts`) for genuinely
+`pnpm run e2e` as native Playwright crowns in `e2e/*.spec.ts`) for genuinely
 cross-stack journeys. Static shape checks and pure assertions belong in unit or
 integration tests, not e2e.
 
@@ -153,10 +153,10 @@ For full deployment setup, including D1, OIDC redirect URIs, Cloudflare Sandbox,
 Before opening a PR, run the smallest verification command that proves the change. For broad changes, run:
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npm run test:coverage
-npm run e2e
-npm run build
+pnpm run lint
+pnpm run typecheck
+pnpm test
+pnpm run test:coverage
+pnpm run e2e
+pnpm run build
 ```
